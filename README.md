@@ -1,3 +1,37 @@
+**English** &nbsp; / &nbsp; [Español](README.es.md)
+
+<h1 align="center">DMVPN Phase 3 with IKEv2</h1>
+
+<p align="center"><a href="https://youtu.be/p5YHZzax3G0">Watch the lab</a> &nbsp; · &nbsp; <a href="docs/Documentacion%20Tecnica%20Profesional.pdf">Technical report (ES)</a> &nbsp; · &nbsp; <a href="./configs/">Configuration files</a></p>
+
+Trace the path between two branches. Compare the hub view, the NHRP cache and the spoke view to understand when a shortcut is being used.
+
+![Original topology · DMVPN Phase 3 with IKEv2](images/01_topologia.png)
+
+## Read the evidence
+
+| Sequence | Capture | Source |
+|---|---|---|
+| 1 | [IKEv2 at R3](images/04_r3_show_crypto_ikev2_sa.png) | Image 04 |
+| 2 | [Hub peers](images/05_r1_show_dmvpn.png) | Image 05 |
+| 3 | [R2 cache](images/06_r2_show_ip_nhrp.png) | Image 06 |
+| 4 | [Branch trace](images/07_r2_traceroute_spoke_to_spoke.png) | Image 07 |
+| 5 | [R2 peers](images/08_r2_show_dmvpn.png) | Image 08 |
+
+Record the trace before and after the cache is populated. A routing advertisement and the actual forwarding path can differ.
+
+[All captures](./images/) · [Verification sheet](docs/check.md) · [Cisco DMVPN](https://www.cisco.com/c/en/us/support/docs/security/dynamic-multipoint-vpn-dmvpn/111976-dmvpn-troubleshoot-00.html)
+
+The screenshots come from the original lab. Reproduce only inside an isolated network with your own addresses and credentials.
+
+---
+
+[MIT](LICENSE) for original contributions by Michael Robles. Third-party code, brands and assets retain their own terms.
+
+<a id="original"></a>
+<details>
+<summary>Original documentation / Documento original</summary>
+
 # DMVPN Hub and Spoke Fase 3 con IKEv2 y EIGRP
 
 ![Estado](https://img.shields.io/badge/Estado-Completado-brightgreen)
@@ -407,3 +441,6 @@ DMVPN-Hub-Spoke-IKEv2-Phase-3/
 ## Conclusión
 
 La práctica demuestra una VPN DMVPN Fase 3 funcional con IKEv2, IPsec y EIGRP. El HUB centraliza el registro NHRP y los spokes pueden comunicarse con otras sedes de forma dinámica. Las evidencias muestran interfaces activas, negociación IKEv2 en estado `READY`, peers DMVPN registrados, resolución NHRP y comunicación entre LANs remotas.
+
+
+</details>
