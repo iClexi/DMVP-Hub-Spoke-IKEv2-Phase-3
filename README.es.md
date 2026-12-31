@@ -267,6 +267,10 @@ La salida confirma la base del diseño Hub and Spoke: los spokes primero conocen
 
 El concentrador mostró las dos sucursales. R3 presentó una sesión IKEv2 en estado `READY` y R2 alcanzó la otra sede. El recorrido se observa en la traza y en la lista de pares de R2.
 
+### Comprobar si cambió el recorrido
+
+En R2, toma una primera traza hacia la LAN de R3 y guarda la tabla de pares. Repite la misma consulta después de generar tráfico entre las sedes. Busca el par de destino y compara los saltos de ambas trazas. Un registro en el concentrador acredita que la sucursal se anunció. La traza desde la sucursal permite comprobar el trayecto que usó.
+
 ---
 
 Michael Robles · [Licencia MIT](docs/LICENSE.es.md)

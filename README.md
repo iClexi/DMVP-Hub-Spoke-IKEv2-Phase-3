@@ -4,7 +4,7 @@
 
 [Video](https://youtu.be/p5YHZzax3G0) · [Technical report (PDF)](docs/technical-report.en.pdf)
 
-> The screenshots come from the original lab. Identifying details have been masked in this edition.The configuration files use placeholders for private fields. Use them as references.
+> The screenshots come from the original lab. Identifying details have been masked in this edition. The configuration files use placeholders for private fields. Use them as references.
 
 R1-HUB advertises routes to the two branches. In DMVPN Phase 3, an NHRP redirect lets a spoke learn a shorter path. The route, NHRP cache and traceroute below show how to distinguish the initial path from a direct connection.
 
@@ -266,6 +266,10 @@ The output confirms the basis of the Hub and Spoke design: the spokes first know
 ## Result
 
 The hub displayed both spokes. R3 showed an IKEv2 session in `READY` state and R2 could reach the other branch. The path is visible in the traceroute and the peer list on R2.
+
+### Check whether the path changed
+
+On R2, trace the route to the R3 LAN and save the peer table. Repeat both checks after traffic flows between the sites. Look for the destination peer and compare the hops in the two traces. A registration on the hub shows that a branch announced itself. The trace from the branch shows which path it used.
 
 ---
 
