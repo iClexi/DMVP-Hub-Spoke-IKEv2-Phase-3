@@ -1,6 +1,6 @@
 <p align="right"><a href="README.es.md">Español</a></p>
 
-<h1 align="center">DMVPN Phase 3 with IKEv2</h1>
+<h1 align="center">Phase 3 hub-and-spoke DMVPN with IKEv2 and EIGRP</h1>
 
 [Video](https://youtu.be/p5YHZzax3G0) · [Technical report (PDF)](docs/technical-report.en.pdf)
 
@@ -8,9 +8,46 @@
 
 R1-HUB advertises routes to the two branches. In DMVPN Phase 3, an NHRP redirect lets a spoke learn a shorter path. The route, NHRP cache and traceroute below show how to distinguish the initial path from a direct connection.
 
+## Contents
+
+1. [Project overview](#project-overview)
+2. [Lab objective](#lab-objective)
+3. [Topology](#topology)
+4. [Repository structure](#repository-structure)
+5. [IP addressing](#ip-addressing)
+6. [VPN Parameters](#vpn-parameters)
+7. [Explanation of DMVPN Phase 3](#explanation-of-dmvpn-phase-3)
+8. [Configurations](#configurations)
+9. [Verification](#verification)
+10. [Connectivity tests](#connectivity-tests)
+11. [Validation summary](#validation-summary)
+12. [Result](#result)
+
+## Project overview
+
+This project documents a **Phase 3 hub-and-spoke DMVPN** using **IKEv2**, **IPsec**, **multipoint GRE**, **NHRP** and **EIGRP** for dynamic routing.
+
+The lab connects three sites. **R1-HUB** is the central router, and **R2-SPOKE1** and **R3-SPOKE2** serve the branches. The **ISP** router represents the public network and provides WAN reachability only. Traffic between the private LANs travels through the protected DMVPN tunnel.
+
+## Lab objective
+
+Build a **point-to-multipoint VPN** in which branches can communicate securely and dynamically without a manually configured point-to-point tunnel for every router pair.
+
+The lab exercises five aspects of the design.
+
+- Dynamic spoke registration with the hub through NHRP.
+- Tunnel protection with IKEv2 and IPsec.
+- Automatic network advertisement through EIGRP.
+- Communication between remote sites through a DMVPN cloud.
+- Phase 3 operation through NHRP redirects and shortcuts.
+
 ## Topology
 
 ![DMVPN Phase 3 Topology](images/01_topologia.png)
+
+The diagram shows the full GNS3 topology. It includes a **hub-and-spoke** design with R1-HUB, R2-SPOKE1, R3-SPOKE2 and an ISP router, as well as the access switches and test PCs at each site.
+
+R1-HUB is the NHRP server. R2 and R3 register with the hub and can establish shortcuts to communicate directly when needed.
 
 The topology consists of the following devices:
 
@@ -28,6 +65,18 @@ The topology consists of the following devices:
 | PC-SPOKE-2 | Test host located in the SPOKE2 LAN. |
 
 The idea of the topology is to simulate a company with a main office and two branches. The ISP functions as the transport medium, while DMVPN allows building a virtual private network over that public network.
+
+## Repository structure
+
+| Folder | Lab material |
+| --- | --- |
+| [`configs/`](configs/) | Configurations for R1, R2, R3, the ISP, the switches and the VPCS hosts. |
+| [`images/`](images/) | Topology and lab evidence. The guide includes 8 images alongside the steps they illustrate. |
+| `docs/` | Technical report linked at the top of the guide and a Spanish translation of the license. |
+
+### Configuration file
+
+- **Workstations at all three sites** · [`VPCS.txt`](configs/VPCS.txt)
 
 ## IP addressing
 
@@ -263,6 +312,19 @@ Confirms that R2-SPOKE1 is correctly connected to the HUB within the DMVPN cloud
 **Why it matters:**
 The output confirms the basis of the Hub and Spoke design: the spokes first know the HUB, register with it, and from there can discover paths to other routers within the cloud.
 
+## Validation summary
+
+| Evidence | What it verifies |
+|---|---|
+| Topology | Hub-and-spoke design with an ISP, switches and PCs. |
+| R1 show ip interface brief | Active WAN, LAN and Tunnel0 interfaces at the hub. |
+| R3 show ip interface brief | Active WAN, LAN and Tunnel0 interfaces at SPOKE2. |
+| R3 show crypto ikev2 sa | Successful IKEv2 negotiation in the READY state. |
+| R1 show dmvpn | R2 and R3 dynamically registered at the hub. |
+| R2 show ip nhrp | NHRP mapping from SPOKE1 to the hub. |
+| R2 traceroute | Communication between the SPOKE1 and SPOKE2 LANs. |
+| R2 show dmvpn | SPOKE1 connected to the hub in the DMVPN cloud. |
+
 ## Result
 
 The hub displayed both spokes. R3 showed an IKEv2 session in `READY` state and R2 could reach the other branch. The path is visible in the traceroute and the peer list on R2.
@@ -273,4 +335,4 @@ On R2, trace the route to the R3 LAN and save the peer table. Repeat both checks
 
 ---
 
-Michael Robles · [MIT License](LICENSE)
+iClexi · [MIT License](LICENSE)
